@@ -1,0 +1,516 @@
+/* =====================================================================
+   PAC-MAN ARCADE — form.css
+   Palette :  Fond     #050508
+              Jaune    #FFE600
+              Violet   #BC00FF
+              Carte    #0e0e18
+              Texte    #d4d4e8
+              Victoire #00FF9F
+              Défaite  #FF3366
+   Police  :  Press Start 2P (titres) + VT323 (corps)
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+/* --- Variables ---------------------------------------------------------- */
+:root {
+    --bg:        #050508;
+    --card-bg:   #0e0e18;
+    --yellow:    #FFE600;
+    --purple:    #BC00FF;
+    --purple-dim:#6a0092;
+    --text:      #d4d4e8;
+    --text-dim:  #7070a0;
+    --win:       #00FF9F;
+    --lose:      #FF3366;
+    --border:    rgba(188, 0, 255, 0.35);
+    --glow-y:    0 0 8px #FFE600, 0 0 20px #FFE600;
+    --glow-p:    0 0 8px #BC00FF, 0 0 22px #BC00FF;
+    --glow-w:    0 0 6px #00FF9F, 0 0 16px #00FF9F;
+    --glow-l:    0 0 6px #FF3366, 0 0 16px #FF3366;
+    --font-title: 'Press Start 2P', monospace;
+    --font-body:  'VT323', monospace;
+    --radius:    4px;
+}
+
+/* --- Reset & base ------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg);
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(188,0,255,0.025) 2px,
+            rgba(188,0,255,0.025) 4px
+        );
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+a { color: var(--yellow); text-decoration: none; }
+a:hover { text-shadow: var(--glow-y); }
+
+/* --- Navigation --------------------------------------------------------- */
+.site-nav {
+    width: 100%;
+    background: rgba(14, 14, 24, 0.97);
+    border-bottom: 2px solid var(--purple);
+    box-shadow: var(--glow-p);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-logo {
+    font-family: var(--font-title);
+    font-size: 14px;
+    color: var(--yellow);
+    text-shadow: var(--glow-y);
+    letter-spacing: 2px;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.nav-logo span {
+    color: var(--purple);
+    text-shadow: var(--glow-p);
+}
+
+.nav-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.nav-links a {
+    font-family: var(--font-title);
+    font-size: 7px;
+    color: var(--text);
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    transition: all 0.2s;
+    white-space: nowrap;
+    text-shadow: none;
+}
+
+.nav-links a:hover {
+    color: var(--yellow);
+    border-color: var(--yellow);
+    text-shadow: var(--glow-y);
+    box-shadow: inset 0 0 10px rgba(255,230,0,0.08);
+}
+
+.nav-links a.nav-logout {
+    color: var(--lose);
+}
+.nav-links a.nav-logout:hover {
+    border-color: var(--lose);
+    text-shadow: var(--glow-l);
+    box-shadow: none;
+}
+
+/* --- Page wrapper ------------------------------------------------------- */
+.page-wrapper {
+    max-width: 960px;
+    margin: 50px auto;
+    padding: 0 24px 60px;
+}
+
+/* --- Hero (accueil) ----------------------------------------------------- */
+.hero {
+    text-align: center;
+    padding: 70px 20px 60px;
+}
+
+.hero-logo {
+    font-family: var(--font-title);
+    font-size: 40px;
+    color: var(--yellow);
+    text-shadow: var(--glow-y);
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.hero-logo span { color: var(--purple); text-shadow: var(--glow-p); }
+
+.hero-sub {
+    font-size: 24px;
+    color: var(--text-dim);
+    margin-bottom: 50px;
+    letter-spacing: 3px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+}
+
+.hero-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 auto 50px;
+    max-width: 600px;
+}
+
+.hero-preview-title {
+    font-family: var(--font-title);
+    font-size: 11px;
+    color: var(--purple);
+    text-shadow: var(--glow-p);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* --- Boutons ------------------------------------------------------------ */
+.btn {
+    display: inline-block;
+    font-family: var(--font-title);
+    font-size: 9px;
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--yellow);
+    color: #050508;
+    border-color: var(--yellow);
+}
+.btn-primary:hover {
+    background: transparent;
+    color: var(--yellow);
+    text-shadow: var(--glow-y);
+    box-shadow: var(--glow-y);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--purple);
+    border-color: var(--purple);
+    text-shadow: var(--glow-p);
+}
+.btn-secondary:hover {
+    background: rgba(188,0,255,0.15);
+    box-shadow: var(--glow-p);
+}
+
+/* --- Titres de section -------------------------------------------------- */
+.page-title {
+    font-family: var(--font-title);
+    font-size: 18px;
+    color: var(--yellow);
+    text-shadow: var(--glow-y);
+    margin-bottom: 6px;
+}
+
+.page-subtitle {
+    font-size: 22px;
+    color: var(--text-dim);
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+}
+
+.section-title {
+    font-family: var(--font-title);
+    font-size: 11px;
+    color: var(--purple);
+    text-shadow: var(--glow-p);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: 1px;
+}
+
+/* --- Séparateur --------------------------------------------------------- */
+.separator {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 36px 0;
+}
+
+/* --- Grille de stats ---------------------------------------------------- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 16px 22px;
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.stat-card:hover {
+    border-color: var(--purple);
+    box-shadow: var(--glow-p);
+    transform: translateY(-2px);
+}
+
+.stat-card .stat-label {
+    font-family: var(--font-title);
+    font-size: 7px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    display: block;
+}
+
+.stat-card .stat-value {
+    font-family: var(--font-title);
+    font-size: 32px;
+    color: var(--yellow);
+    text-shadow: var(--glow-y);
+    line-height: 1;
+}
+
+.stat-card.victoires .stat-value { color: var(--win);    text-shadow: var(--glow-w); }
+.stat-card.defaites  .stat-value { color: var(--lose);   text-shadow: var(--glow-l); }
+.stat-card.score     .stat-value { color: var(--purple);  text-shadow: var(--glow-p); }
+
+/* --- Tableau arcade ----------------------------------------------------- */
+.arcade-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.arcade-table thead tr {
+    background: linear-gradient(90deg, rgba(188,0,255,0.25), rgba(188,0,255,0.04));
+    border-bottom: 2px solid var(--purple);
+}
+
+.arcade-table th {
+    padding: 14px 18px;
+    font-family: var(--font-title);
+    font-size: 8px;
+    color: var(--purple);
+    text-shadow: var(--glow-p);
+    text-align: left;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.arcade-table td {
+    padding: 14px 18px;
+    font-size: 20px;
+    border-bottom: 1px solid rgba(188,0,255,0.1);
+    vertical-align: middle;
+}
+
+.arcade-table tbody tr { transition: background 0.15s; }
+.arcade-table tbody tr:hover { background: rgba(188,0,255,0.06); }
+
+.arcade-table td.rank {
+    font-family: var(--font-title);
+    font-size: 13px;
+    text-align: center;
+    color: var(--text-dim);
+    width: 60px;
+}
+.arcade-table td.rank-1 { color: var(--yellow); text-shadow: var(--glow-y); }
+.arcade-table td.rank-2 { color: #C0C0C0; }
+.arcade-table td.rank-3 { color: #cd7f32; }
+
+.arcade-table td.player-name {
+    font-family: var(--font-title);
+    font-size: 11px;
+    color: var(--text);
+}
+
+.arcade-table td.score-val { color: var(--yellow); }
+.arcade-table td.win-val   { color: var(--win);    }
+.arcade-table td.lose-val  { color: var(--lose);   }
+
+/* --- Badges ------------------------------------------------------------- */
+.badge {
+    display: inline-block;
+    font-family: var(--font-title);
+    font-size: 8px;
+    padding: 5px 12px;
+    border-radius: var(--radius);
+    letter-spacing: 1px;
+}
+
+.badge.victoire {
+    color: var(--win);
+    border: 1px solid var(--win);
+    box-shadow: var(--glow-w);
+    background: rgba(0,255,159,0.07);
+}
+
+.badge.defaite {
+    color: var(--lose);
+    border: 1px solid var(--lose);
+    box-shadow: var(--glow-l);
+    background: rgba(255,51,102,0.07);
+}
+
+/* --- Message vide ------------------------------------------------------- */
+.empty-message {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 20px;
+    padding: 50px 20px;
+    letter-spacing: 3px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+}
+
+/* --- Formulaires -------------------------------------------------------- */
+.form-wrapper {
+    max-width: 500px;
+    margin: 60px auto 0;
+    padding: 0 24px;
+}
+
+.form-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 44px 48px;
+    box-shadow: 0 0 50px rgba(188,0,255,0.1);
+}
+
+.form-title {
+    font-family: var(--font-title);
+    font-size: 15px;
+    color: var(--yellow);
+    text-shadow: var(--glow-y);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.form-intro {
+    font-size: 19px;
+    color: var(--text-dim);
+    text-align: center;
+    margin-bottom: 34px;
+    letter-spacing: 1px;
+}
+
+.form-group { margin-bottom: 22px; }
+
+form label {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 7px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"] {
+    display: block;
+    width: 100%;
+    background: rgba(5,5,8,0.9);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 22px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form input[type="password"]:focus {
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 2px rgba(255,230,0,0.12);
+}
+
+form input[type="submit"] {
+    display: block;
+    width: 100%;
+    margin-top: 30px;
+    background: var(--yellow);
+    color: #050508;
+    border: 2px solid var(--yellow);
+    border-radius: var(--radius);
+    font-family: var(--font-title);
+    font-size: 9px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+}
+
+form input[type="submit"]:hover {
+    background: transparent;
+    color: var(--yellow);
+    text-shadow: var(--glow-y);
+    box-shadow: var(--glow-y);
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 18px;
+    color: var(--text-dim);
+}
+
+.form-footer a { color: var(--purple); text-shadow: var(--glow-p); }
+.form-footer a:hover { color: var(--purple); }
+
+/* --- Messages erreur / succès ------------------------------------------ */
+.erreur {
+    display: block;
+    color: var(--lose);
+    font-size: 16px;
+    margin-top: 5px;
+    min-height: 18px;
+}
+
+.succes {
+    display: block;
+    color: var(--win);
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+.requis { color: var(--lose); }
+
+.form-result {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 18px;
+    padding: 12px;
+    border-radius: var(--radius);
+}
+
+.form-result.erreur { background: rgba(255,51,102,0.08); border: 1px solid var(--lose); }
+.form-result.succes { background: rgba(0,255,159,0.08);  border: 1px solid var(--win); }
+
+/* Legacy compat */
+form input.sansLabel { width: 100%; }
+fieldset { border: none; padding: 0; }
+legend   { display: none; }

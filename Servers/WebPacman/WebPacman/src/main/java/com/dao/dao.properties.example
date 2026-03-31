@@ -1,0 +1,5 @@
+type=#SQL#
+url = jdbc:mysql://localhost:3306/##BDDNAME##
+driver = com.mysql.jdbc.Driver
+nomutilisateur = ##USERNAME##
+motdepasse = ##PASSWORD##

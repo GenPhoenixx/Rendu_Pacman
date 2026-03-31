@@ -1,0 +1,13 @@
+# Variables d'environnement (sensibles — ne jamais commiter)
+**/.env
+
+# Fichiers compilés Java
+**/bin/**/*.class
+
+# Logs applicatifs
+**/logs/
+
+# IDE
+**/.vscode/
+**/.idea/
+*.iml

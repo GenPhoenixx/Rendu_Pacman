@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
+	id="WebApp_ID" version="3.1">
+	<display-name>Site web pacman</display-name>
+	<welcome-file-list>
+		<welcome-file>accueil.jsp</welcome-file>
+	</welcome-file-list>
+
+	<!-- Filtre géré par Tomcat pour forcer l'encodage UTF-8 -->
+	<filter>
+		<filter-name>Set Character Encoding</filter-name>
+		<filter-class>org.apache.catalina.filters.SetCharacterEncodingFilter</filter-class>
+		<init-param>
+			<param-name>encoding</param-name>
+			<param-value>UTF-8</param-value>
+		</init-param>
+		<init-param>
+			<param-name>ignore</param-name>
+			<param-value>false</param-value>
+		</init-param>
+	</filter>
+	<filter-mapping>
+		<filter-name>Set Character Encoding</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+
+
+	<!-- ESPACE JOUEUR (privé) -->
+	<servlet>
+		<servlet-name>EspaceJoueur</servlet-name>
+		<servlet-class>com.servlets.EspaceJoueur</servlet-class>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>EspaceJoueur</servlet-name>
+		<url-pattern>/espaceJoueur</url-pattern>
+	</servlet-mapping>
+
+	<!-- CLASSEMENT (public) -->
+	<servlet>
+		<servlet-name>Classement</servlet-name>
+		<servlet-class>com.servlets.Classement</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>Classement</servlet-name>
+		<url-pattern>/classement</url-pattern>
+	</servlet-mapping>
+
+	<!-- FORMULAIRE D'INSCRIPTION -->
+	<servlet>
+		<servlet-name>Inscription</servlet-name>
+		<servlet-class>com.servlets.Inscription</servlet-class>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>Inscription</servlet-name>
+		<url-pattern>/inscription</url-pattern>
+	</servlet-mapping>
+
+	<!-- PAGE DE CONNEXION -->
+	<servlet>
+		<servlet-name>Connexion</servlet-name>
+		<servlet-class>com.servlets.Connexion</servlet-class>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>Connexion</servlet-name>
+		<url-pattern>/connexion</url-pattern>
+	</servlet-mapping>
+
+	<!-- Deconnexion -->
+	<servlet>
+		<servlet-name>Deconnexion</servlet-name>
+		<servlet-class>com.servlets.Deconnexion</servlet-class>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>Deconnexion</servlet-name>
+		<url-pattern>/deconnexion</url-pattern>
+	</servlet-mapping>
+
+	<!-- API — Connexion depuis le serveur de jeu -->
+	<servlet>
+		<servlet-name>ConnexionAPI</servlet-name>
+		<servlet-class>com.servlets.ConnexionAPI</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>ConnexionAPI</servlet-name>
+		<url-pattern>/api/connexion</url-pattern>
+	</servlet-mapping>
+
+	<!-- API — Enregistrement de fin de partie depuis le serveur de jeu -->
+	<servlet>
+		<servlet-name>FinDePartieAPI</servlet-name>
+		<servlet-class>com.servlets.FinDePartieAPI</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>FinDePartieAPI</servlet-name>
+		<url-pattern>/api/partie</url-pattern>
+	</servlet-mapping>
+
+	<!-- Initialisation de la DAOFactory -->
+	<listener>
+		<listener-class>com.config.InitialisationDaoFactory</listener-class>
+	</listener>
+
+	<!-- Filtre de redirection à la page d'accueil si non connecté -->
+	<filter>
+		<filter-name>RestrictionFilter</filter-name>
+		<filter-class>com.filters.RestrictionFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>RestrictionFilter</filter-name>
+		<url-pattern>/espaceJoueur</url-pattern>
+	</filter-mapping>
+
+</web-app>
+
+
+
+
+
+
+
+
